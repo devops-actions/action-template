@@ -39,7 +39,7 @@ All workflows call the shared reusable workflows in [devops-actions/.github](htt
 | `.github/workflows/actions-example-checker.yml` | Checks that the usage examples in the README match `action.yml` |
 | `.github/workflows/actions-dependencies.yml` | Submits the actions used to the dependency graph |
 | `.github/workflows/check-for-release.yml` | Opens an issue when there are unreleased changes |
-| `.github/workflows/release.yml` | Publishes a release with SBOMs and attestations when a `v*` tag is pushed |
+| `.github/workflows/release.yml` | Publishes a release with SBOMs and attestations when a `v*` tag is pushed, then checks that every version is a full version tag with an immutable release |
 | `.github/dependabot.yml` | Monthly grouped updates for actions (npm and docker entries are commented out) |
 | `.github/CODEOWNERS` | Requires review for workflow and AI instruction files |
 | `LICENSE` | MIT |
@@ -51,6 +51,7 @@ The org variables `FIXED_ORG_NAME` and `TAG_TEAM` are already set at the organiz
 A template doesn't copy repository settings, so set these on the new repo:
 
 - **General**: enable *Allow auto-merge* and *Automatically delete head branches*.
+- **General > Releases**: enable *release immutability* before the first release, otherwise the version check in `release.yml` fails.
 - **Code security**: enable *Secret scanning* and *Push protection*.
 - **Rules**: add a ruleset for `main` that requires a pull request and the checks of your build workflow. Give matrix jobs a stable name (for example `Build (${{ matrix.platform }})`) instead of the runner label, so a runner change doesn't break the ruleset.
 - **Dependabot**: uncomment the npm or docker entry in `.github/dependabot.yml` if the action needs it.
