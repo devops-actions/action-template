@@ -7,7 +7,7 @@ Template repo to get started with creating actions in the `devops-actions` organ
 ## Usage
 
 ```yaml
-- uses: devops-actions/action-template@v1
+- uses: devops-actions/action-template@v1.0.0
   with:
     who-to-greet: 'Mona'
 ```
